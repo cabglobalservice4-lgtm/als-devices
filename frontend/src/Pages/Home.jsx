@@ -83,6 +83,10 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
             <section className="overflow-hidden bg-als text-white">
                 <div className="container-als grid items-center gap-y-14 pb-20 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-x-10 lg:pb-24">
                     <div className="lg:col-span-7">
+                        <p className="mb-6 inline-flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-white/10 px-4 py-2.5">
+                            <span className="text-[15px] font-extrabold uppercase tracking-[0.08em]">Alassane Sylla Conseil</span>
+                            <span className="text-[15px] italic text-deal">Votre mobile, notre expertise.</span>
+                        </p>
                         <h1 className="h-display text-[72px] sm:text-[104px] lg:text-[124px]">
                             Le bon appareil. Contrôlé. Garanti.
                         </h1>
