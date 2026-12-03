@@ -15,8 +15,9 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
     const { pathname: path } = useLocation();
     const [open, setOpen] = useState(false);
     const [q, setQ] = useState('');
+    const [searching, setSearching] = useState(false);
 
-    useEffect(() => setOpen(false), [path]);
+    useEffect(() => { setOpen(false); setSearching(false); }, [path]);
 
     const submit = (e) => {
         e.preventDefault();
@@ -39,44 +40,45 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
             </div>
 
             <header className="sticky top-0 z-40 border-b border-bone-200 bg-white text-ink">
-                <div className="container-als flex h-16 items-center gap-4">
-                    <button onClick={() => setOpen(true)} className="-ml-2 grid h-10 w-10 place-items-center rounded-lg hover:bg-bone xl:hidden" aria-label="Ouvrir le menu">
+                <div className="container-als flex h-24 items-center gap-4">
+                    <button onClick={() => setOpen(true)} className="-ml-2 grid h-12 w-12 place-items-center rounded-lg hover:bg-bone xl:hidden" aria-label="Ouvrir le menu">
                         <Icon name="menu" />
                     </button>
-                    <Link href={route('home')} aria-label="DigitALS Devices, accueil"><Logo /></Link>
+                    <Link href={route('home')} aria-label="DigitALS Devices, accueil"><Logo large /></Link>
 
                     <nav className="ml-4 hidden h-full items-stretch gap-0.5 xl:flex" aria-label="Catégories">
-                        <Link href={route('catalog.index', { condition: 'refurbished' })} className="my-auto mr-2 whitespace-nowrap rounded-full bg-deal px-4 py-2 text-[15px] font-bold text-ink transition hover:bg-deal-dark">Bons plans</Link>
+                        <Link href={route('catalog.index', { condition: 'refurbished' })} className="my-auto mr-2 whitespace-nowrap rounded-full bg-deal px-5 py-2.5 text-[17px] font-bold text-ink transition hover:bg-deal-dark">Bons plans</Link>
                         {nav.map((c) => {
                             const on = path.endsWith('/' + c.slug);
                             return (
                                 <Link key={c.slug} href={route('catalog.category', c.slug)} aria-current={on ? 'page' : undefined}
-                                    className={cx('flex items-center whitespace-nowrap border-b-[3px] px-2.5 pt-[3px] text-[15px] font-semibold transition', on ? 'border-als text-als' : 'border-transparent text-ink/80 hover:text-als')}>
+                                    className={cx('flex items-center whitespace-nowrap border-b-[3px] px-2.5 pt-[3px] text-[17px] font-semibold transition', on ? 'border-als text-als' : 'border-transparent text-ink/80 hover:text-als')}>
                                     {c.name}
                                 </Link>
                             );
                         })}
                     </nav>
 
-                    <form onSubmit={submit} className="ml-auto hidden md:block" role="search">
+                    <form onSubmit={submit} className="ml-auto hidden md:block xl:hidden min-[1700px]:block" role="search">
                         <label className="relative block">
                             <span className="sr-only">Rechercher</span>
-                            <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite" />
-                            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="iPhone, Galaxy, MacBook…" className="w-56 rounded-lg border-0 bg-bone py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-als 2xl:w-72" />
+                            <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-graphite" />
+                            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="iPhone, Galaxy, MacBook…" className="w-56 rounded-lg border-0 bg-bone py-3 pl-11 pr-4 text-base text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-als min-[1700px]:w-72" />
                         </label>
                     </form>
 
-                    <Link href={route('cart.index')} className="relative ml-auto grid h-10 w-10 place-items-center rounded-lg hover:bg-bone md:ml-0" aria-label={`Panier, ${cartCount} article(s)`}>
-                        <Icon name="bag" />
+                    <button type="button" onClick={() => setSearching((v) => !v)} aria-expanded={searching} aria-label="Rechercher" className="ml-auto hidden h-12 w-12 place-items-center rounded-lg hover:bg-bone xl:grid min-[1700px]:hidden"><Icon name="search" className="h-6 w-6" /></button>
+                    <Link href={route('cart.index')} className="relative ml-auto grid h-12 w-12 place-items-center rounded-lg hover:bg-bone md:ml-0 xl:ml-0" aria-label={`Panier, ${cartCount} article(s)`}>
+                        <Icon name="bag" className="h-7 w-7" />
                         {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-als px-1 text-[11px] font-bold text-white">{cartCount}</span>}
                     </Link>
                 </div>
 
-                <form onSubmit={submit} className="container-als pb-3 md:hidden" role="search">
+                <form onSubmit={submit} className={cx('container-als pb-3', searching ? 'hidden xl:block min-[1700px]:hidden' : 'md:hidden')} role="search">
                     <label className="relative block">
                         <span className="sr-only">Rechercher</span>
                         <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite" />
-                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un appareil…" className="w-full rounded-lg border-0 bg-bone py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-als" />
+                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un appareil…" className="w-full rounded-lg border-0 bg-bone py-3 pl-10 pr-4 text-base text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-als" />
                     </label>
                 </form>
             </header>

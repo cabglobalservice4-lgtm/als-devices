@@ -21,17 +21,17 @@ export function LogoMark({ className = 'h-9 w-9' }) {
  * `dark` : sur fond coloré ou foncé, le logo est posé sur une pastille blanche
  * pour garder ses couleurs d'origine.
  */
-export default function Logo({ dark = false, className = '' }) {
+export default function Logo({ dark = false, large = false, className = '' }) {
     return (
         <span className={cx('inline-flex flex-col items-start gap-1 leading-none', dark && 'rounded-lg bg-white px-2 py-1', className)}>
             <span className="inline-flex items-center gap-1.5">
-                <LogoMark className="h-8 w-8" />
+                <LogoMark className={large ? "h-12 w-12" : "h-8 w-8"} />
                 <span className="flex flex-col font-bold tracking-tight text-[#6B6B6B]" style={{ fontVariationSettings: "'wdth' 100" }}>
-                    <span className="text-[15px] leading-[0.95]">Digit<span style={{ color: BRAND_RED }}>ALS</span></span>
-                    <span className="text-[15px] leading-[0.95]">Devices</span>
+                    <span className={cx(large ? "text-[22px]" : "text-[15px]", "leading-[0.95]")}>Digit<span style={{ color: BRAND_RED }}>ALS</span></span>
+                    <span className={cx(large ? "text-[22px]" : "text-[15px]", "leading-[0.95]")}>Devices</span>
                 </span>
             </span>
-            <span className="whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[0.14em] text-[#6B6B6B]">
+            <span className={cx("whitespace-nowrap font-semibold uppercase tracking-[0.14em] text-[#6B6B6B]", large ? "text-[11.5px]" : "text-[8.5px]")}>
                 Vente <span style={{ color: BRAND_RED }}>•</span> Assistance <span style={{ color: BRAND_RED }}>•</span> Conseil
             </span>
         </span>
