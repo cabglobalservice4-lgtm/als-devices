@@ -129,7 +129,11 @@ function Footer({ shop, nav }) {
             <div className="container-als grid gap-12 py-16 md:grid-cols-12">
                 <div className="md:col-span-5">
                     <Logo dark />
-                    <p className="h-display mt-6 max-w-sm text-5xl">On vous vend, on vous aide, on vous conseille.</p>
+                    <p className="mt-6 text-[15px] font-extrabold uppercase tracking-[0.08em]">
+                        <span className="text-deal">ALS</span> · Alassane Sylla Conseil
+                    </p>
+                    <p className="h-display mt-3 max-w-sm text-5xl">Votre mobile, notre expertise.</p>
+                    <p className="mt-4 text-sm text-white/70">Smartphones · Tablettes · Accessoires · Objets connectés</p>
                     {social.length > 0 && (
                         <div className="mt-6 flex gap-2">
                             {social.map(([k, label]) => (
