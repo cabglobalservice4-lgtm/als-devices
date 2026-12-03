@@ -142,7 +142,7 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
 
             {/* BONS PLANS */}
             {deals.length > 0 && (
-                <section id="bons-plans" className="container-als mt-16 scroll-mt-24">
+                <section id="bons-plans" className="container-als mt-16 scroll-mt-32">
                     <SectionHead title="Bons plans du moment" note="Les plus fortes baisses de prix, en stock maintenant." href={route('catalog.index', { condition: 'refurbished' })} link="Tout voir" />
                     <ProductGrid products={deals} />
                 </section>
