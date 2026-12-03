@@ -43,7 +43,7 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                     <button onClick={() => setOpen(true)} className="-ml-2 grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10 xl:hidden" aria-label="Ouvrir le menu">
                         <Icon name="menu" />
                     </button>
-                    <Link href={route('home')} aria-label="ALS Devices, accueil"><Logo dark /></Link>
+                    <Link href={route('home')} aria-label="DigitALS Devices, accueil"><Logo dark /></Link>
 
                     <nav className="ml-4 hidden h-full items-stretch gap-0.5 xl:flex" aria-label="Catégories">
                         <Link href={route('catalog.index', { condition: 'refurbished' })} className="my-auto mr-2 whitespace-nowrap rounded-full bg-deal px-4 py-2 text-[15px] font-bold text-ink transition hover:bg-deal-dark">Bons plans</Link>

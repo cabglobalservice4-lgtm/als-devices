@@ -1,17 +1,38 @@
 import { cx } from '@/lib/format';
 
+/** Rouge du logo DigitALS Devices. */
+export const BRAND_RED = '#D3141B';
+
+/** Le symbole seul : deux « D » entrelacés dans un rond rouge. */
+export function LogoMark({ className = 'h-9 w-9' }) {
+    return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+            <circle cx="32" cy="32" r="32" fill={BRAND_RED} />
+            <g fill="none" stroke="#fff" strokeWidth="4.5" strokeLinejoin="round">
+                <path d="M15 15h9a11 11 0 0 1 0 22h-9z" />
+                <path d="M27 27h9a11 11 0 0 1 0 22h-9z" />
+            </g>
+        </svg>
+    );
+}
+
 /**
- * Wordmark provisoire — remplacer par le logo officiel ALS Devices (SVG) si disponible.
- * `dark` : version pour fond coloré ou foncé (pastille blanche, texte blanc).
+ * Logo DigitALS Devices (symbole + nom sur deux lignes).
+ * `dark` : sur fond coloré ou foncé, le logo est posé sur une pastille blanche
+ * pour garder ses couleurs d'origine.
  */
 export default function Logo({ dark = false, className = '' }) {
     return (
-        <span className={cx('inline-flex items-center gap-2 leading-none', className)}>
-            <span className={cx('grid h-8 place-items-center rounded-[5px] px-1.5 font-display text-[22px] font-black tracking-tight', dark ? 'bg-white text-als' : 'bg-als text-white')} style={{ fontVariationSettings: "'wdth' 62" }}>
-                ALS
+        <span className={cx('inline-flex flex-col items-start gap-1 leading-none', dark && 'rounded-lg bg-white px-2 py-1', className)}>
+            <span className="inline-flex items-center gap-1.5">
+                <LogoMark className="h-8 w-8" />
+                <span className="flex flex-col font-bold tracking-tight text-[#6B6B6B]" style={{ fontVariationSettings: "'wdth' 100" }}>
+                    <span className="text-[15px] leading-[0.95]">Digit<span style={{ color: BRAND_RED }}>ALS</span></span>
+                    <span className="text-[15px] leading-[0.95]">Devices</span>
+                </span>
             </span>
-            <span className={cx('text-[15px] font-bold tracking-tight', dark ? 'text-white' : 'text-ink')}>
-                Devices
+            <span className="whitespace-nowrap text-[8.5px] font-semibold uppercase tracking-[0.14em] text-[#6B6B6B]">
+                Vente <span style={{ color: BRAND_RED }}>•</span> Assistance <span style={{ color: BRAND_RED }}>•</span> Conseil
             </span>
         </span>
     );
