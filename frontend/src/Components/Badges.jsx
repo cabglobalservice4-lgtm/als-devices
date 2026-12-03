@@ -1,11 +1,20 @@
 import { cx } from '@/lib/format';
 
+/**
+ * Les grades restent A/B/C en base ; on les affiche en note sur 10,
+ * plus parlante pour le client.
+ */
+export const GRADE_SCORE = { A: 9, B: 8, C: 7 };
+export const GRADE_NAME = { A: 'Excellent', B: 'Très bon', C: 'Correct' };
+export const gradeText = (grade) => (GRADE_SCORE[grade] ? `${GRADE_SCORE[grade]}/10 ${GRADE_NAME[grade]}` : grade);
+
 export function GradeStamp({ grade, size = 'md' }) {
     if (!grade) return null;
-    const s = size === 'lg' ? 'h-16 w-16 text-5xl' : 'h-9 w-9 text-2xl';
+    const score = GRADE_SCORE[grade];
+    const s = size === 'lg' ? 'h-16 min-w-16 px-2 text-5xl' : 'h-9 min-w-9 px-1.5 text-2xl';
     return (
-        <span className={cx('inline-grid shrink-0 place-items-center rounded-md border-2 border-current font-display font-black leading-none', s)} style={{ fontVariationSettings: "'wdth' 62" }} title={`Grade ${grade}`}>
-            {grade}
+        <span className={cx('inline-flex shrink-0 items-baseline justify-center rounded-md border-2 border-current pt-[0.12em] font-display font-black leading-none', s)} style={{ fontVariationSettings: "'wdth' 62" }} title={score ? `Note ${score}/10` : undefined}>
+            {score ?? grade}{score && <span className="text-[0.45em] font-bold">/10</span>}
         </span>
     );
 }
@@ -14,7 +23,7 @@ export function ConditionPill({ condition, grade, className = '' }) {
     const refurb = condition === 'refurbished';
     return (
         <span className={cx('inline-flex items-center rounded-[4px] px-2 py-1 text-xs font-bold leading-none', refurb ? 'bg-ink text-white' : 'bg-als text-white', className)}>
-            {refurb ? `Reconditionné${grade ? ' grade ' + grade : ''}` : 'Neuf'}
+            {refurb ? `Reconditionné${GRADE_SCORE[grade] ? ` ${GRADE_SCORE[grade]}/10` : ''}` : 'Neuf'}
         </span>
     );
 }

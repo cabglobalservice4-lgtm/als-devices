@@ -7,7 +7,7 @@ import ProductCard from '@/Components/ProductCard';
 import DeviceArt from '@/Components/DeviceArt';
 import QtyStepper from '@/Components/QtyStepper';
 import Icon, { WhatsAppGlyph } from '@/Components/Icon';
-import { BatteryMeter, ConditionPill, GradeStamp, StockLine } from '@/Components/Badges';
+import { BatteryMeter, ConditionPill, GradeStamp, StockLine, gradeText } from '@/Components/Badges';
 import { cx, track, useMoney, waLink } from '@/lib/format';
 import { route } from '@/lib/routes';
 
@@ -45,7 +45,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
         track('AddToCart', { content_ids: [variant.sku], value: variant.price * qty, currency: shop.currency });
         cart.add(variant.id, qty, product.is_unique ? 1 : Math.min(variant.stock, 20));
         if (buyNow) router.visit(route('checkout.create'));
-        else notify(`${product.name} ajouté au panier.`);
+        else notify(`${product.name} ajouté au panier.`, 'ok', { href: route('cart.index'), label: 'Voir le panier' });
     };
 
     const label = [variant?.storage, variant?.color].filter(Boolean).join(' · ');
@@ -100,12 +100,12 @@ export default function ProductShow({ product, reviews, related, grades }) {
                                 <div className="h-full p-16"><DeviceArt type={product.category_icon} color={variant?.color_hex} /></div>
                             )}
                             <div className="absolute left-4 top-4"><ConditionPill condition={product.condition} grade={product.grade} /></div>
-                            {discount > 0 && <span className="tag-hole absolute right-0 top-5 rounded-l-md bg-als py-2 pl-8 pr-4 font-display text-2xl font-black leading-none text-white">−{discount}%</span>}
+                            {discount > 0 && <span className="tag-hole absolute right-0 top-5 rounded-l-md bg-sale py-2 pl-8 pr-4 font-display text-2xl font-black leading-none text-white">−{discount}%</span>}
                         </div>
                         {images && images.length > 1 && (
                             <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
                                 {images.map((im, i) => (
-                                    <button key={i} onClick={() => setImg(i)} aria-label={`Photo ${i + 1}`} className={cx('h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-bone', i === img ? 'border-ink' : 'border-transparent')}>
+                                    <button key={i} onClick={() => setImg(i)} aria-label={`Photo ${i + 1}`} className={cx('h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 bg-bone', i === img ? 'border-ink' : 'border-transparent')}>
                                         <img src={im.url} alt="" className="h-full w-full object-contain p-1.5 mix-blend-multiply" loading="lazy" />
                                     </button>
                                 ))}
@@ -122,7 +122,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
                     {product.short_description && <p className="mt-4 leading-relaxed text-graphite">{product.short_description}</p>}
 
                     <div className="mt-6 flex items-baseline gap-3">
-                        <span className="font-display text-5xl font-black leading-none tracking-tight">{money(variant?.price)}</span>
+                        <span className={cx('font-display text-5xl font-black leading-none tracking-tight', discount > 0 && 'text-sale')}>{money(variant?.price)}</span>
                         {variant?.compare_at_price && <span className="text-lg text-graphite line-through">{money(variant.compare_at_price)}</span>}
                     </div>
                     <div className="mt-2"><StockLine inStock={!soldOut} low={variant?.low_stock} unique={product.is_unique} /></div>
@@ -146,7 +146,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
 
                     {colors.length > 0 && (
                         <fieldset className="mt-6">
-                            <legend className="eyebrow mb-3 text-graphite">Couleur · <span className="text-ink">{color}</span></legend>
+                            <legend className="eyebrow mb-3 text-graphite">Couleur : <span className="text-ink">{color}</span></legend>
                             <div className="flex flex-wrap gap-3">
                                 {colors.map((c) => {
                                     const possible = exists(storage, c.name) || !storages.length;
@@ -182,7 +182,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
                                 <div className="flex items-center gap-3">
                                     {product.grade && <GradeStamp grade={product.grade} />}
                                     <div>
-                                        <p className="font-semibold">{product.condition === 'new' ? 'Neuf, scellé' : `Reconditionné grade ${product.grade}`}</p>
+                                        <p className="font-semibold">{product.condition === 'new' ? 'Neuf, scellé' : `Reconditionné, ${gradeText(product.grade)}`}</p>
                                         {product.grade && <p className="text-sm text-graphite">{grades[product.grade]}</p>}
                                     </div>
                                 </div>
@@ -226,10 +226,10 @@ export default function ProductShow({ product, reviews, related, grades }) {
                     <h2 className="h-display text-3xl">Avis clients</h2>
                     <div className="mt-6 grid gap-4 md:grid-cols-3">
                         {reviews.map((r, i) => (
-                            <figure key={i} className="rounded-2xl bg-bone p-5">
+                            <figure key={i} className="border-l-4 border-als bg-bone p-5">
                                 <div className="flex gap-0.5 text-als">{Array.from({ length: r.rating }).map((_, k) => <Icon key={k} name="star" className="h-4 w-4 fill-current" />)}</div>
                                 <blockquote className="mt-3 text-sm leading-relaxed">« {r.body} »</blockquote>
-                                <figcaption className="eyebrow mt-4 text-graphite">{r.author}</figcaption>
+                                <figcaption className="mt-4 text-sm font-semibold">{r.author}</figcaption>
                             </figure>
                         ))}
                     </div>

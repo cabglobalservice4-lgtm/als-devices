@@ -15,12 +15,20 @@ export default {
     theme: {
         extend: {
             colors: {
-                ink: { DEFAULT: '#000000', 800: '#141414', 700: '#262626', 600: '#3D3D3D' },
-                als: { DEFAULT: '#E10600', dark: '#B00500', light: '#FFE8E6' },
-                // Gris neutre du « comptoir » : fond des photos produit
-                bone: { DEFAULT: '#F1F1EF', 200: '#E5E5E2', 300: '#D2D2CE' },
-                graphite: '#5C5C5C',
-                ok: '#0E8A47',
+                // Texte et blocs foncés : bleu-noir
+                ink: { DEFAULT: '#0D1428', 800: '#151D36', 700: '#232C4A', 600: '#3A4466' },
+                // Couleur principale : bleu vif
+                als: { DEFAULT: '#3452FF', dark: '#1B3BE6', light: '#E6ECFF' },
+                // Bleu nuit : barre du haut, boutons secondaires foncés
+                navy: { DEFAULT: '#000072', light: '#1A1A8C' },
+                // Jaune : bons plans
+                deal: { DEFAULT: '#FFD61E', dark: '#F2C200' },
+                // Rouge : remises, erreurs, indisponible
+                sale: { DEFAULT: '#E11D48', dark: '#BE123C', light: '#FFF1F2' },
+                // Gris-bleu clair : fond des photos produit et des blocs
+                bone: { DEFAULT: '#F3F5FB', 200: '#E4E8F3', 300: '#CDD3E3' },
+                graphite: '#4A5470',
+                ok: '#137A52',
             },
             fontFamily: {
                 display: archivo,

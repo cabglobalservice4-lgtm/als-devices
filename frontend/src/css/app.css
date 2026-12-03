@@ -28,7 +28,7 @@
 
     .field { @apply block w-full rounded-lg border-bone-300 bg-white px-4 py-3 text-[15px] shadow-none placeholder:text-graphite/60 focus:border-ink focus:ring-0; }
     .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
-    .error { @apply mt-1 text-sm text-als; }
+    .error { @apply mt-1 text-sm text-sale; }
 
     .chip { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-bone-300 bg-white px-3 py-1.5 text-sm font-medium transition hover:border-ink; }
     .chip-on { @apply border-ink bg-ink text-white hover:border-ink; }

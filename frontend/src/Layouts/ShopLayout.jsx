@@ -28,29 +28,30 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
             <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Aller au contenu</a>
 
             {/* Bandeau promesses (fixe, sans défilement) */}
-            <div className="bg-ink text-white">
+            <div className="bg-navy text-white">
                 <ul className="container-als flex h-9 items-center justify-center gap-8 text-[13px] font-medium sm:justify-between">
                     {promises.map((p, i) => (
                         <li key={p} className={cx('items-center gap-2 whitespace-nowrap', i === 0 ? 'flex' : i < 3 ? 'hidden sm:flex' : 'hidden lg:flex')}>
-                            <span className="h-1.5 w-1.5 rounded-full bg-als" />{p}
+                            <span className="h-1.5 w-1.5 rounded-full bg-deal" />{p}
                         </li>
                     ))}
                 </ul>
             </div>
 
-            <header className="sticky top-0 z-40 border-b border-bone-200 bg-white/95 backdrop-blur">
+            <header className="sticky top-0 z-40 bg-als text-white">
                 <div className="container-als flex h-16 items-center gap-4">
-                    <button onClick={() => setOpen(true)} className="-ml-2 grid h-10 w-10 place-items-center rounded-lg hover:bg-bone lg:hidden" aria-label="Ouvrir le menu">
+                    <button onClick={() => setOpen(true)} className="-ml-2 grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10 xl:hidden" aria-label="Ouvrir le menu">
                         <Icon name="menu" />
                     </button>
-                    <Link href={route('home')} aria-label="ALS Devices, accueil"><Logo /></Link>
+                    <Link href={route('home')} aria-label="ALS Devices, accueil"><Logo dark /></Link>
 
-                    <nav className="ml-6 hidden h-full items-stretch gap-1 lg:flex" aria-label="Catégories">
+                    <nav className="ml-4 hidden h-full items-stretch gap-0.5 xl:flex" aria-label="Catégories">
+                        <Link href={route('catalog.index', { condition: 'refurbished' })} className="my-auto mr-2 whitespace-nowrap rounded-full bg-deal px-4 py-2 text-[15px] font-bold text-ink transition hover:bg-deal-dark">Bons plans</Link>
                         {nav.map((c) => {
                             const on = path.endsWith('/' + c.slug);
                             return (
                                 <Link key={c.slug} href={route('catalog.category', c.slug)} aria-current={on ? 'page' : undefined}
-                                    className={cx('flex items-center border-b-[3px] px-3 pt-[3px] text-[15px] font-semibold transition', on ? 'border-als text-ink' : 'border-transparent text-ink/70 hover:text-ink')}>
+                                    className={cx('flex items-center whitespace-nowrap border-b-[3px] px-2.5 pt-[3px] text-[15px] font-semibold transition', on ? 'border-deal text-white' : 'border-transparent text-white/80 hover:text-white')}>
                                     {c.name}
                                 </Link>
                             );
@@ -61,13 +62,13 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                         <label className="relative block">
                             <span className="sr-only">Rechercher</span>
                             <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite" />
-                            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="iPhone 13, Galaxy, MacBook…" className="w-56 rounded-lg border-0 bg-bone py-2.5 pl-10 pr-4 text-sm placeholder:text-graphite/70 focus:bg-white focus:ring-2 focus:ring-ink xl:w-72" />
+                            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="iPhone, Galaxy, MacBook…" className="w-56 rounded-lg border-0 bg-white py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-deal 2xl:w-72" />
                         </label>
                     </form>
 
-                    <Link href={route('cart.index')} className="relative ml-auto grid h-10 w-10 place-items-center rounded-lg hover:bg-bone md:ml-0" aria-label={`Panier, ${cartCount} article(s)`}>
+                    <Link href={route('cart.index')} className="relative ml-auto grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10 md:ml-0" aria-label={`Panier, ${cartCount} article(s)`}>
                         <Icon name="bag" />
-                        {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-als px-1 text-[11px] font-bold text-white">{cartCount}</span>}
+                        {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-deal px-1 text-[11px] font-bold text-ink">{cartCount}</span>}
                     </Link>
                 </div>
 
@@ -75,13 +76,13 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                     <label className="relative block">
                         <span className="sr-only">Rechercher</span>
                         <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite" />
-                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un appareil…" className="w-full rounded-lg border-0 bg-bone py-2.5 pl-10 pr-4 text-sm placeholder:text-graphite/70 focus:bg-white focus:ring-2 focus:ring-ink" />
+                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un appareil…" className="w-full rounded-lg border-0 bg-white py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-deal" />
                     </label>
                 </form>
             </header>
 
             {/* Menu mobile */}
-            <div className={cx('fixed inset-0 z-50 lg:hidden', open ? 'visible' : 'invisible')} aria-hidden={!open}>
+            <div className={cx('fixed inset-0 z-50 xl:hidden', open ? 'visible' : 'invisible')} aria-hidden={!open}>
                 <div onClick={() => setOpen(false)} className={cx('absolute inset-0 bg-ink/60 transition', open ? 'opacity-100' : 'opacity-0')} />
                 <div className={cx('absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-white transition-transform', open ? 'translate-x-0' : '-translate-x-full')}>
                     <div className="flex h-16 items-center justify-between border-b border-bone-200 px-5">
@@ -124,7 +125,7 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
 function Footer({ shop, nav }) {
     const social = [['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['instagram', 'Instagram']].filter(([k]) => shop.social?.[k]);
     return (
-        <footer className="mt-24 bg-ink text-white">
+        <footer className="mt-24 bg-navy text-white">
             <div className="container-als grid gap-12 py-16 md:grid-cols-12">
                 <div className="md:col-span-5">
                     <Logo dark />
@@ -156,10 +157,10 @@ function Footer({ shop, nav }) {
                 <div className="md:col-span-3">
                     <p className="eyebrow text-white/50">Contact</p>
                     <ul className="mt-4 space-y-3 text-sm text-white/80">
-                        <li className="flex gap-2.5"><Icon name="pin" className="h-4 w-4 shrink-0 text-als" />{shop.address}</li>
-                        <li className="flex gap-2.5"><Icon name="clock" className="h-4 w-4 shrink-0 text-als" />{shop.hours}</li>
-                        <li className="flex gap-2.5"><Icon name="phone" className="h-4 w-4 shrink-0 text-als" /><a href={`tel:${shop.phone}`} className="hover:text-white">{shop.phone}</a></li>
-                        <li className="flex gap-2.5"><Icon name="mail" className="h-4 w-4 shrink-0 text-als" /><a href={`mailto:${shop.email}`} className="hover:text-white">{shop.email}</a></li>
+                        <li className="flex gap-2.5"><Icon name="pin" className="h-4 w-4 shrink-0 text-deal" />{shop.address}</li>
+                        <li className="flex gap-2.5"><Icon name="clock" className="h-4 w-4 shrink-0 text-deal" />{shop.hours}</li>
+                        <li className="flex gap-2.5"><Icon name="phone" className="h-4 w-4 shrink-0 text-deal" /><a href={`tel:${shop.phone}`} className="hover:text-white">{shop.phone}</a></li>
+                        <li className="flex gap-2.5"><Icon name="mail" className="h-4 w-4 shrink-0 text-deal" /><a href={`mailto:${shop.email}`} className="hover:text-white">{shop.email}</a></li>
                     </ul>
                 </div>
             </div>
