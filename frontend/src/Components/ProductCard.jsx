@@ -59,6 +59,7 @@ export default function ProductCard({ product, priority = false, feature = false
                     <span className={cx('font-display font-black leading-none tracking-tight', feature ? 'text-4xl md:text-5xl' : 'text-[26px]')}>{money(product.price)}</span>
                     {product.compare_at_price && <span className="text-sm text-graphite line-through">{money(product.compare_at_price)}</span>}
                 </p>
+                {discount > 0 && <p className="text-[13px] font-semibold text-als">Vous économisez {money(product.compare_at_price - product.price)}</p>}
                 <div className="mt-1"><StockLine inStock={product.in_stock} low={product.low_stock} unique={product.is_unique} /></div>
             </div>
         </Link>

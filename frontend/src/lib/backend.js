@@ -99,7 +99,8 @@ function detail(p) {
     };
 }
 
-const conditionLabel = (p) => (p.condition === 'refurbished' ? `Reconditionné${p.grade ? ` · Grade ${p.grade}` : ''}` : 'Neuf');
+const GRADE_SCORE = { A: 9, B: 8, C: 7 };
+const conditionLabel = (p) => (p.condition === 'refurbished' ? `Reconditionné${GRADE_SCORE[p.grade] ? ` ${GRADE_SCORE[p.grade]}/10` : ''}` : 'Neuf');
 
 // --- Pagination au format attendu par le composant <Pagination> ---------------
 function paginate(rows, count, page, perPage, search) {
@@ -158,18 +159,37 @@ async function config() {
 }
 
 // --- Boutique ---------------------------------------------------------------
+const BUDGET_MAX = 150000; // section « petit budget » de l'accueil (FCFA)
+
 async function home() {
     const base = () => supabase.from('als_products').select(PRODUCT_SELECT).eq('is_active', true).gt('total_stock', 0);
-    const [featured, refurbished, categories, brands, reviews] = await Promise.all([
+    const [featured, refurbished, latest, budget, inStock, categories, brands, reviews] = await Promise.all([
         base().eq('is_featured', true).order('created_at', { ascending: false }).limit(8).then(must),
         base().eq('condition', 'refurbished').order('created_at', { ascending: false }).limit(4).then(must),
+        base().order('created_at', { ascending: false }).limit(60).then(must),
+        base().lte('min_price', BUDGET_MAX).order('min_price').limit(40).then(must),
+        supabase.from('als_products').select('brand:als_brands(name, slug)').eq('is_active', true).gt('total_stock', 0).then(must),
         supabase.from('als_category_stats').select('*').order('position').then(must),
         supabase.from('als_brands').select('name').order('name').then(must),
         supabase.from('als_reviews').select('author, city, rating, body').eq('is_published', true).order('created_at', { ascending: false }).limit(6).then(must),
     ]);
+
+    // Bons plans : les plus fortes remises (prix barré) en premier
+    const off = (c) => (c.compare_at_price ? 1 - c.price / c.compare_at_price : 0);
+    const deals = latest.map(card).filter((c) => off(c) > 0).sort((a, b) => off(b) - off(a)).slice(0, 8);
+
+    // Marques qui ont du stock, avec leur nombre de produits
+    const perBrand = new Map();
+    inStock.forEach(({ brand }) => brand && perBrand.set(brand.slug, { ...brand, count: (perBrand.get(brand.slug)?.count ?? 0) + 1 }));
+
     return {
         featured: featured.map(card),
         refurbished: refurbished.map(card),
+        deals,
+        // Petit budget : uniquement des téléphones, du plus cher au moins cher (les meilleurs modèles d'abord)
+        budget: budget.map(card).filter((c) => c.category_icon === 'phone').reverse().slice(0, 8),
+        budgetMax: BUDGET_MAX,
+        shopBrands: [...perBrand.values()].sort((a, b) => b.count - a.count),
         categories,
         brands: brands.map((b) => b.name),
         reviews,

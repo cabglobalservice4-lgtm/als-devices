@@ -7,7 +7,7 @@ import ProductCard from '@/Components/ProductCard';
 import DeviceArt from '@/Components/DeviceArt';
 import QtyStepper from '@/Components/QtyStepper';
 import Icon, { WhatsAppGlyph } from '@/Components/Icon';
-import { BatteryMeter, ConditionPill, GradeStamp, StockLine } from '@/Components/Badges';
+import { BatteryMeter, ConditionPill, GradeStamp, StockLine, gradeText } from '@/Components/Badges';
 import { cx, track, useMoney, waLink } from '@/lib/format';
 import { route } from '@/lib/routes';
 
@@ -182,7 +182,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
                                 <div className="flex items-center gap-3">
                                     {product.grade && <GradeStamp grade={product.grade} />}
                                     <div>
-                                        <p className="font-semibold">{product.condition === 'new' ? 'Neuf, scellé' : `Reconditionné grade ${product.grade}`}</p>
+                                        <p className="font-semibold">{product.condition === 'new' ? 'Neuf, scellé' : `Reconditionné, ${gradeText(product.grade)}`}</p>
                                         {product.grade && <p className="text-sm text-graphite">{grades[product.grade]}</p>}
                                     </div>
                                 </div>

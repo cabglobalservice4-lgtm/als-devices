@@ -5,6 +5,7 @@ import Seo from '@/Components/Seo';
 import ProductCard from '@/Components/ProductCard';
 import Pagination from '@/Components/Pagination';
 import Icon from '@/Components/Icon';
+import { GRADE_SCORE } from '@/Components/Badges';
 import { cx, useMoney } from '@/lib/format';
 import { route } from '@/lib/routes';
 
@@ -41,7 +42,7 @@ export default function CatalogIndex({ category, products, filters, facets }) {
                 {filters.condition !== 'new' && (
                     <div className="mt-3 flex gap-2">
                         {['A', 'B', 'C'].map((g) => (
-                            <button key={g} onClick={() => toggle('grade', g)} className={cx('chip', filters.grade?.includes(g) && 'chip-on')}>Grade {g}</button>
+                            <button key={g} onClick={() => toggle('grade', g)} className={cx('chip', filters.grade?.includes(g) && 'chip-on')}>{GRADE_SCORE[g]}/10</button>
                         ))}
                     </div>
                 )}
@@ -129,7 +130,7 @@ export default function CatalogIndex({ category, products, filters, facets }) {
                         <div className="mt-4 flex flex-wrap items-center gap-2">
                             {[
                                 filters.condition && [filters.condition === 'new' ? 'Neuf' : 'Reconditionné', { condition: '', grade: [] }],
-                                ...(filters.grade ?? []).map((g) => [`Grade ${g}`, { grade: filters.grade.filter((x) => x !== g) }]),
+                                ...(filters.grade ?? []).map((g) => [`${GRADE_SCORE[g]}/10`, { grade: filters.grade.filter((x) => x !== g) }]),
                                 ...(filters.brand ?? []).map((b) => [facets.brands.find((x) => x.slug === b)?.name ?? b, { brand: filters.brand.filter((x) => x !== b) }]),
                                 ...(filters.storage ?? []).map((s) => [s, { storage: filters.storage.filter((x) => x !== s) }]),
                                 (filters.min || filters.max) && [filters.max ? (filters.min ? `${money(filters.min)} à ${money(filters.max)}` : `Moins de ${money(filters.max)}`) : `Plus de ${money(filters.min)}`, { min: '', max: '' }],
