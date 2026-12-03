@@ -15,7 +15,7 @@ export default function Seo({ title, description, image, type = 'website', jsonL
     const { shop } = useShop();
 
     useEffect(() => {
-        const appName = shop?.name || 'ALS Devices';
+        const appName = shop?.name || 'DigitALS Devices';
         const fullTitle = title ? `${title} | ${appName}` : `${appName} — Smartphones, tablettes et ordinateurs neufs et reconditionnés`;
         const desc = description || DEFAULT_DESC;
         const url = window.location.origin + window.location.pathname;

@@ -141,7 +141,7 @@ async function config() {
     ]);
     return {
         shop: {
-            name: s.name || 'ALS Devices',
+            name: s.name || 'DigitALS Devices',
             url: typeof window !== 'undefined' ? window.location.origin : '',
             currency: s.currency || 'XOF',
             currency_symbol: s.currency_symbol || 'FCFA',

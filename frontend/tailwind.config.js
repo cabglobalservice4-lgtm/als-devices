@@ -15,20 +15,23 @@ export default {
     theme: {
         extend: {
             colors: {
-                // Texte et blocs foncés : bleu-noir
-                ink: { DEFAULT: '#0D1428', 800: '#151D36', 700: '#232C4A', 600: '#3A4466' },
-                // Couleur principale : bleu vif
-                als: { DEFAULT: '#3452FF', dark: '#1B3BE6', light: '#E6ECFF' },
-                // Bleu nuit : barre du haut, boutons secondaires foncés
-                navy: { DEFAULT: '#000072', light: '#1A1A8C' },
-                // Jaune : bons plans
-                deal: { DEFAULT: '#FFD61E', dark: '#F2C200' },
-                // Rouge : remises, erreurs, indisponible
-                sale: { DEFAULT: '#E11D48', dark: '#BE123C', light: '#FFF1F2' },
-                // Gris-bleu clair : fond des photos produit et des blocs
-                bone: { DEFAULT: '#F3F5FB', 200: '#E4E8F3', 300: '#CDD3E3' },
-                graphite: '#4A5470',
-                ok: '#137A52',
+                // Texte et blocs foncés : anthracite (le gris du logo, en profond)
+                ink: { DEFAULT: '#17171B', 800: '#202026', 700: '#2E2E36', 600: '#45454F' },
+                // Couleur principale : le rouge du logo DigitALS
+                als: { DEFAULT: '#D3141B', dark: '#AE0F15', light: '#FDECEC' },
+                // Anthracite : barre du haut, pied de page, blocs sombres
+                navy: { DEFAULT: '#1F1F24', light: '#2B2B32' },
+                // Jaune : bons plans, accents sur fond rouge ou sombre
+                deal: { DEFAULT: '#FFC72C', dark: '#F2B400' },
+                // Remises, erreurs, indisponible (rouge framboise, distinct du rouge marque)
+                sale: { DEFAULT: '#E0115F', dark: '#B30C4B', light: '#FFF0F5' },
+                // Teintes douces pour rythmer les sections
+                blush: '#FFF3EE',
+                cream: '#FFF8E6',
+                // Gris clair : fond des photos produit et des blocs
+                bone: { DEFAULT: '#F4F4F5', 200: '#E6E6E9', 300: '#CFCFD4' },
+                graphite: '#5C5C66',
+                ok: '#138A52',
             },
             fontFamily: {
                 display: archivo,

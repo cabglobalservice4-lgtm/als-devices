@@ -14,12 +14,12 @@ export default function Contact() {
     ];
     return (
         <ShopLayout>
-            <Seo title="Contact" description={`Contactez ALS Devices : ${shop.phone}, WhatsApp, ${shop.address}.`} />
+            <Seo title="Contact" description={`Contactez DigitALS Devices : ${shop.phone}, WhatsApp, ${shop.address}.`} />
             <div className="container-als grid gap-12 py-14 lg:grid-cols-2">
                 <div>
                     <h1 className="h-display text-7xl md:text-8xl">Parlons</h1>
                     <p className="mt-5 max-w-md text-lg text-graphite">Le plus rapide : WhatsApp. Envoyez le modèle qui vous intéresse, on vous répond avec photos réelles et disponibilité.</p>
-                    <a href={waLink(shop.whatsapp, 'Bonjour ALS Devices !')} target="_blank" rel="noopener" className="btn-wa mt-8 px-7 py-4 text-base"><WhatsAppGlyph /> Ouvrir WhatsApp</a>
+                    <a href={waLink(shop.whatsapp, 'Bonjour DigitALS Devices !')} target="_blank" rel="noopener" className="btn-wa mt-8 px-7 py-4 text-base"><WhatsAppGlyph /> Ouvrir WhatsApp</a>
                 </div>
                 <ul className="grid gap-3 sm:grid-cols-2">
                     {items.map(([icon, label, value, href]) => (

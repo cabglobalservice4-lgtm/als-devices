@@ -50,7 +50,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
 
     const label = [variant?.storage, variant?.color].filter(Boolean).join(' · ');
     const shareUrl = current.location;
-    const waText = `Bonjour ALS Devices, je suis intéressé(e) par : ${product.name}${label ? ' (' + label + ')' : ''} à ${money(variant?.price)}.\n${shareUrl}`;
+    const waText = `Bonjour DigitALS Devices, je suis intéressé(e) par : ${product.name}${label ? ' (' + label + ')' : ''} à ${money(variant?.price)}.\n${shareUrl}`;
     const discount = variant?.compare_at_price ? Math.round((1 - variant.price / variant.compare_at_price) * 100) : null;
     const images = product.images.length ? product.images : null;
 
@@ -174,7 +174,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
                     {/* FICHE DE CONTRÔLE */}
                     <div className="mt-8 overflow-hidden rounded-xl border-2 border-ink">
                         <div className="flex items-center justify-between bg-ink px-5 py-3 text-white">
-                            <span className="eyebrow">Fiche de contrôle ALS</span>
+                            <span className="eyebrow">Fiche de contrôle DigitALS</span>
                             <span className="font-mono text-xs text-white/60">{variant?.sku}</span>
                         </div>
                         <dl className="divide-y divide-bone-200">
