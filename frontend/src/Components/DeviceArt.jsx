@@ -33,7 +33,7 @@ export default function DeviceArt({ type = 'phone', color = '#1F2228', className
                     <path d="M78 20h44l-4 40H82l-4-40ZM82 140h36l4 40H78l4-40Z" fill={body} opacity=".85" />
                     <rect x="62" y="52" width="76" height="96" rx="24" fill={body} />
                     <rect x="69" y="59" width="62" height="82" rx="18" fill="#0B0B0C" />
-                    <circle cx="100" cy="100" r="22" fill="none" stroke="#E10600" strokeWidth="5" strokeDasharray="100 140" strokeLinecap="round" />
+                    <circle cx="100" cy="100" r="22" fill="none" stroke="#3452FF" strokeWidth="5" strokeDasharray="100 140" strokeLinecap="round" />
                     <rect x="138" y="88" width="5" height="16" rx="2" fill={body} />
                 </svg>
             );
@@ -43,7 +43,7 @@ export default function DeviceArt({ type = 'phone', color = '#1F2228', className
                     <path d="M62 60c0-22 76-22 76 0v56c0 18-10 30-24 30h-28c-14 0-24-12-24-30V60Z" fill={body} />
                     <rect x="88" y="146" width="24" height="10" rx="3" fill={body} />
                     <path d="M100 156v24" stroke={body} strokeWidth="6" strokeLinecap="round" />
-                    <path d="M92 84h16l-10 18h12l-18 22 4-16H86l6-24Z" fill="#E10600" />
+                    <path d="M92 84h16l-10 18h12l-18 22 4-16H86l6-24Z" fill="#3452FF" />
                 </svg>
             );
         default:

@@ -27,7 +27,7 @@ export default function ProductCard({ product, priority = false, feature = false
                 <div className="absolute left-3 top-3"><ConditionPill condition={product.condition} grade={product.grade} /></div>
 
                 {discount > 0 && (
-                    <span className="tag-hole absolute right-0 top-4 rounded-l-md bg-als py-1.5 pl-7 pr-3 font-display text-lg font-black leading-none text-white">
+                    <span className="tag-hole absolute right-0 top-4 rounded-l-md bg-sale py-1.5 pl-7 pr-3 font-display text-lg font-black leading-none text-white">
                         −{discount}%
                     </span>
                 )}
@@ -56,10 +56,10 @@ export default function ProductCard({ product, priority = false, feature = false
                 </h3>
                 <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
                     {product.has_options && <span className="text-xs text-graphite">dès</span>}
-                    <span className={cx('font-display font-black leading-none tracking-tight', feature ? 'text-4xl md:text-5xl' : 'text-[26px]')}>{money(product.price)}</span>
+                    <span className={cx('font-display font-black leading-none tracking-tight', feature ? 'text-4xl md:text-5xl' : 'text-[26px]', discount > 0 && 'text-sale')}>{money(product.price)}</span>
                     {product.compare_at_price && <span className="text-sm text-graphite line-through">{money(product.compare_at_price)}</span>}
                 </p>
-                {discount > 0 && <p className="text-[13px] font-semibold text-als">Vous économisez {money(product.compare_at_price - product.price)}</p>}
+                {discount > 0 && <p className="text-[13px] font-semibold text-sale">Vous économisez {money(product.compare_at_price - product.price)}</p>}
                 <div className="mt-1"><StockLine inStock={product.in_stock} low={product.low_stock} unique={product.is_unique} /></div>
             </div>
         </Link>

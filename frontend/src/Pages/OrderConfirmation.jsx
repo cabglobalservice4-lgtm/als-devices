@@ -47,7 +47,7 @@ export default function OrderConfirmation({ order, instructions, statuses }) {
                                 </li>
                             ))}
                         </ol>
-                    ) : <p className="rounded-lg bg-als-light px-4 py-3 text-als-dark">Cette commande a été annulée.</p>}
+                    ) : <p className="rounded-lg bg-sale-light px-4 py-3 text-sale-dark">Cette commande a été annulée.</p>}
 
                     {instructions && (
                         <div className="rounded-xl border-2 border-ink p-5">

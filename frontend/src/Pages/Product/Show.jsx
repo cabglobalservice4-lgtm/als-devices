@@ -100,7 +100,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
                                 <div className="h-full p-16"><DeviceArt type={product.category_icon} color={variant?.color_hex} /></div>
                             )}
                             <div className="absolute left-4 top-4"><ConditionPill condition={product.condition} grade={product.grade} /></div>
-                            {discount > 0 && <span className="tag-hole absolute right-0 top-5 rounded-l-md bg-als py-2 pl-8 pr-4 font-display text-2xl font-black leading-none text-white">−{discount}%</span>}
+                            {discount > 0 && <span className="tag-hole absolute right-0 top-5 rounded-l-md bg-sale py-2 pl-8 pr-4 font-display text-2xl font-black leading-none text-white">−{discount}%</span>}
                         </div>
                         {images && images.length > 1 && (
                             <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto">
@@ -122,7 +122,7 @@ export default function ProductShow({ product, reviews, related, grades }) {
                     {product.short_description && <p className="mt-4 leading-relaxed text-graphite">{product.short_description}</p>}
 
                     <div className="mt-6 flex items-baseline gap-3">
-                        <span className="font-display text-5xl font-black leading-none tracking-tight">{money(variant?.price)}</span>
+                        <span className={cx('font-display text-5xl font-black leading-none tracking-tight', discount > 0 && 'text-sale')}>{money(variant?.price)}</span>
                         {variant?.compare_at_price && <span className="text-lg text-graphite line-through">{money(variant.compare_at_price)}</span>}
                     </div>
                     <div className="mt-2"><StockLine inStock={!soldOut} low={variant?.low_stock} unique={product.is_unique} /></div>

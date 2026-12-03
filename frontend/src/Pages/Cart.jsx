@@ -49,7 +49,7 @@ export default function Cart({ lines, subtotal, removed = [] }) {
                     <div className="mt-8 grid gap-10 lg:grid-cols-12">
                         <div className="lg:col-span-8">
                             {unavailable.length > 0 && (
-                                <p className="mb-4 flex gap-2 rounded-lg bg-als-light px-4 py-3 text-sm text-als-dark">
+                                <p className="mb-4 flex gap-2 rounded-lg bg-sale-light px-4 py-3 text-sm text-sale-dark">
                                     <Icon name="close" className="mt-0.5 h-4 w-4 shrink-0" />
                                     {unavailable.length > 1 ? `${unavailable.length} articles ne sont plus disponibles` : 'Un article n\'est plus disponible'} : il ne sera pas commandé. Retirez-le pour continuer.
                                 </p>
@@ -71,8 +71,8 @@ export default function Cart({ lines, subtotal, removed = [] }) {
                                             <div className="mt-auto flex items-center justify-between pt-3">
                                                 {l.available
                                                     ? (l.max > 1 ? <QtyStepper value={l.quantity} max={l.max} onChange={(q) => update(l.variant_id, q)} /> : <span className="text-[13px] text-graphite">Pièce unique, quantité 1</span>)
-                                                    : <span className="text-[13px] font-semibold text-als">Plus disponible</span>}
-                                                <button onClick={() => remove(l.variant_id)} className="-mr-2 flex items-center gap-1.5 rounded-md px-2 py-2 text-sm text-graphite hover:bg-bone hover:text-als"><Icon name="trash" className="h-4 w-4" /> Retirer</button>
+                                                    : <span className="text-[13px] font-semibold text-sale">Plus disponible</span>}
+                                                <button onClick={() => remove(l.variant_id)} className="-mr-2 flex items-center gap-1.5 rounded-md px-2 py-2 text-sm text-graphite hover:bg-sale-light hover:text-sale"><Icon name="trash" className="h-4 w-4" /> Retirer</button>
                                             </div>
                                         </div>
                                     </li>

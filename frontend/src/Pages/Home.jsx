@@ -56,7 +56,20 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
                 }}
             />
 
-            {/* HERO : aplat rouge ALS + fiche de contrôle accrochée comme une étiquette */}
+            {/* Bandeau jaune des bons plans */}
+            {deals.length > 0 && (
+                <div className="bg-deal text-ink">
+                    <div className="container-als flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
+                        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                            <span className="font-display text-3xl font-black leading-none tracking-tight md:text-4xl">Bons plans du moment</span>
+                            <span className="text-[15px]">Reconditionnés en promotion, en stock maintenant.</span>
+                        </p>
+                        <a href="#bons-plans" className="btn bg-navy text-white hover:bg-navy-light">Voir les bons plans</a>
+                    </div>
+                </div>
+            )}
+
+            {/* HERO : aplat bleu + fiche de contrôle accrochée comme une étiquette */}
             <section className="overflow-hidden bg-als text-white">
                 <div className="container-als grid items-center gap-y-14 pb-20 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-x-10 lg:pb-24">
                     <div className="lg:col-span-7">
@@ -67,7 +80,7 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
                             Achetez un téléphone testé par nos techniciens, ou revendez l'ancien. L'état réel, la note sur 10 et la garantie sont écrits sur chaque fiche.
                         </p>
                         <div className="mt-9 flex flex-wrap gap-3">
-                            <Link href={route('catalog.index')} className="btn bg-white px-7 py-4 text-base text-ink hover:bg-ink hover:text-white">Acheter un téléphone</Link>
+                            <Link href={route('catalog.index')} className="btn bg-white px-7 py-4 text-base text-ink hover:bg-deal">Acheter un téléphone</Link>
                             <a href={waLink(shop.whatsapp, sellText)} target="_blank" rel="noopener" className="btn border-2 border-white px-7 py-4 text-base text-white hover:bg-white hover:text-ink">Revendre le mien</a>
                         </div>
                         <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold text-white/90">
@@ -115,7 +128,7 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
 
             {/* BONS PLANS */}
             {deals.length > 0 && (
-                <section className="container-als mt-16">
+                <section id="bons-plans" className="container-als mt-16 scroll-mt-24">
                     <SectionHead title="Bons plans du moment" note="Les plus fortes baisses de prix, en stock maintenant." href={route('catalog.index', { condition: 'refurbished' })} link="Tout voir" />
                     <ProductGrid products={deals} />
                 </section>
@@ -190,12 +203,12 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
 
             {/* GARANTIE ALS */}
             <section className="container-als mt-20">
-                <div className="grid overflow-hidden rounded-xl border-2 border-ink lg:grid-cols-12">
-                    <div className="bg-ink p-8 text-white md:p-12 lg:col-span-5">
-                        <Icon name="shield" className="h-10 w-10 text-als" />
+                <div className="grid overflow-hidden rounded-xl border-2 border-navy lg:grid-cols-12">
+                    <div className="bg-navy p-8 text-white md:p-12 lg:col-span-5">
+                        <Icon name="shield" className="h-10 w-10 text-deal" />
                         <h2 className="h-display mt-6 text-5xl md:text-6xl">Inclus avec chaque appareil</h2>
                         <p className="mt-4 max-w-sm text-white/75">Pas d'option cachée : tout ce qui suit est compris dans le prix affiché.</p>
-                        <Link href={route('pages.show', 'retours-et-garantie')} className="mt-8 inline-flex text-[15px] font-bold underline decoration-2 underline-offset-4 hover:text-als">Lire les conditions de garantie</Link>
+                        <Link href={route('pages.show', 'retours-et-garantie')} className="mt-8 inline-flex text-[15px] font-bold underline decoration-2 underline-offset-4 hover:text-deal">Lire les conditions de garantie</Link>
                     </div>
                     <ul className="grid content-center gap-x-8 gap-y-5 p-8 sm:grid-cols-2 md:p-12 lg:col-span-7">
                         {included.map((t) => (
@@ -280,7 +293,7 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
 
             {/* CONSEIL WHATSAPP */}
             <section className="container-als mt-20">
-                <div className="grid items-end gap-8 rounded-xl bg-ink p-8 text-white md:grid-cols-[1fr_auto] md:p-14">
+                <div className="grid items-end gap-8 rounded-xl bg-navy p-8 text-white md:grid-cols-[1fr_auto] md:p-14">
                     <div>
                         <h2 className="h-display max-w-2xl text-5xl md:text-7xl">Pas sûr du modèle ? Demandez-nous.</h2>
                         <p className="mt-4 max-w-xl text-white/75">Donnez-nous votre budget et votre usage : on vous propose deux ou trois appareils adaptés, en stock.</p>

@@ -57,7 +57,7 @@ export default function Checkout({ lines, subtotal, zones, pickupEnabled, paymen
                     <h1 className="h-display mt-3 text-6xl md:text-7xl">Commande</h1>
                     <p className="mt-2 text-graphite">Pas besoin de compte : trois étapes et c'est envoyé.</p>
 
-                    {errors.cart && <p className="mt-6 rounded-lg bg-als-light px-4 py-3 text-sm text-als-dark">{errors.cart}</p>}
+                    {errors.cart && <p className="mt-6 rounded-lg bg-sale-light px-4 py-3 text-sm text-sale-dark">{errors.cart}</p>}
 
                     <Step n="1" title="Vos coordonnées">
                         <div className="grid gap-4 sm:grid-cols-2">
