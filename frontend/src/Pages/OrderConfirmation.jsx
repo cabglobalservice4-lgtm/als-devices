@@ -10,7 +10,7 @@ const flow = ['new', 'confirmed', 'shipped', 'delivered'];
 /** Message WhatsApp prêt à envoyer : la boutique voit tout de suite le détail de la commande. */
 function orderMessage(order, money) {
     return [
-        `Bonjour ALS Devices, je viens de passer la commande ${order.number}.`,
+        `Bonjour DigitALS Devices, je viens de passer la commande ${order.number}.`,
         ...order.items.map((i) => `• ${i.quantity} × ${i.product_name}${i.variant_label ? ` (${i.variant_label})` : ''}`),
         `Total : ${money(order.total)} · ${order.payment_label}`,
         order.delivery_method === 'pickup' ? 'Retrait / remise en main propre' : `Livraison : ${order.zone ?? ''}${order.address ? ` — ${order.address}` : ''}`,

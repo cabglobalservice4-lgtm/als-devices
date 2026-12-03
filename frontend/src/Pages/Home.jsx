@@ -48,12 +48,12 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
     const { shop } = usePage().props;
     const money = useMoney();
     const hero = deals[0] ?? refurbished[0] ?? featured[0];
-    const sellText = 'Bonjour ALS Devices, je veux revendre mon téléphone. Modèle : , capacité : , état : ';
+    const sellText = 'Bonjour DigitALS Devices, je veux revendre mon téléphone. Modèle : , capacité : , état : ';
 
     return (
         <ShopLayout>
             <Seo
-                description="ALS Devices : smartphones, tablettes, ordinateurs et objets connectés neufs et reconditionnés à Dakar. Testés, garantis, livrés en 24 h, paiement à la livraison."
+                description="DigitALS Devices : smartphones, tablettes, ordinateurs et objets connectés neufs et reconditionnés à Dakar. Testés, garantis, livrés en 24 h, paiement à la livraison."
                 jsonLd={{
                     '@context': 'https://schema.org',
                     '@type': 'Store',
@@ -110,7 +110,7 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
                                     <span className="absolute left-1/2 top-3 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-als ring-[5px] ring-bone-200" aria-hidden />
                                     <div className="mt-6 flex items-start justify-between gap-3 border-b-2 border-ink pb-3">
                                         <div>
-                                            <p className="text-[13px] font-semibold text-graphite">Fiche de contrôle ALS</p>
+                                            <p className="text-[13px] font-semibold text-graphite">Fiche de contrôle DigitALS</p>
                                             <p className="mt-0.5 font-display text-3xl font-black leading-none tracking-tight">{hero.name}</p>
                                         </div>
                                         <GradeStamp grade={hero.grade || 'N'} />
@@ -287,7 +287,7 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
                 <div className="lg:col-span-4">
                     <h2 className="h-display text-5xl md:text-6xl">Questions fréquentes</h2>
                     <p className="mt-4 text-graphite">Une autre question ? Écrivez-nous, un conseiller répond.</p>
-                    <a href={waLink(shop.whatsapp, 'Bonjour ALS Devices, j\'ai une question.')} target="_blank" rel="noopener" className="btn-ghost mt-6">Poser ma question</a>
+                    <a href={waLink(shop.whatsapp, 'Bonjour DigitALS Devices, j\'ai une question.')} target="_blank" rel="noopener" className="btn-ghost mt-6">Poser ma question</a>
                 </div>
                 <div className="border-t-2 border-ink lg:col-span-8">
                     {faq.map(([q, a]) => (
@@ -309,7 +309,7 @@ export default function Home({ featured, refurbished, deals = [], budget = [], b
                         <h2 className="h-display max-w-2xl text-5xl md:text-7xl">Pas sûr du modèle ? Demandez-nous.</h2>
                         <p className="mt-4 max-w-xl text-white/75">Donnez-nous votre budget et votre usage : on vous propose deux ou trois appareils adaptés, en stock.</p>
                     </div>
-                    <a href={waLink(shop.whatsapp, 'Bonjour ALS Devices, je cherche un appareil. Mon budget : ')} target="_blank" rel="noopener" className="btn-wa px-7 py-4 text-base">
+                    <a href={waLink(shop.whatsapp, 'Bonjour DigitALS Devices, je cherche un appareil. Mon budget : ')} target="_blank" rel="noopener" className="btn-wa px-7 py-4 text-base">
                         <WhatsAppGlyph className="h-5 w-5" /> Demander conseil sur WhatsApp
                     </a>
                 </div>

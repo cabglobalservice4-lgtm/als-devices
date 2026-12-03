@@ -73,7 +73,7 @@ export function ShopProvider({ children }) {
 
 export const useShop = () => useContext(ShopContext);
 
-const fallbackShop = { name: import.meta.env.VITE_APP_NAME || 'ALS Devices', currency: 'XOF', currency_symbol: 'FCFA', decimals: 0, social: {}, tracking: {} };
+const fallbackShop = { name: import.meta.env.VITE_APP_NAME || 'DigitALS Devices', currency: 'XOF', currency_symbol: 'FCFA', decimals: 0, social: {}, tracking: {} };
 
 /** Charge les pixels Meta et TikTok si leurs identifiants sont configurés côté backend. */
 function usePixels(tracking, pathname) {

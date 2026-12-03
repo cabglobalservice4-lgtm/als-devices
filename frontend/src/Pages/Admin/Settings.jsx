@@ -152,7 +152,7 @@ function Users({ users }) {
 function ShopSettings({ settings }) {
     const pm = (v) => (settings.payment_methods || []).find((m) => m.value === v);
     const { data, setData, post, processing, errors } = useForm({
-        name: settings.name ?? 'ALS Devices',
+        name: settings.name ?? 'DigitALS Devices',
         whatsapp: settings.whatsapp ?? '',
         phone: settings.phone ?? '',
         email: settings.email ?? '',

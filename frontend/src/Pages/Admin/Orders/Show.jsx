@@ -68,7 +68,7 @@ export default function OrderShow({ order, statuses, paymentStatuses }) {
                         {order.notes && <p className="mt-2 rounded-lg bg-bone p-2 text-graphite">{order.notes}</p>}
                         {order.source && <p className="mt-3 text-xs text-graphite">Origine : <span className="capitalize">{order.source}</span></p>}
                     </div>
-                    <a href={waLink(((d) => (d.length === 9 ? '221' + d : d))(order.customer_phone.replace(/\D/g, '')), `Bonjour ${order.customer_name}, ALS Devices ici concernant votre commande ${order.number}.`)} target="_blank" rel="noopener" className="btn-wa mt-5 w-full"><WhatsAppGlyph /> Contacter</a>
+                    <a href={waLink(((d) => (d.length === 9 ? '221' + d : d))(order.customer_phone.replace(/\D/g, '')), `Bonjour ${order.customer_name}, DigitALS Devices ici concernant votre commande ${order.number}.`)} target="_blank" rel="noopener" className="btn-wa mt-5 w-full"><WhatsAppGlyph /> Contacter</a>
                     <a href={order.track_url} target="_blank" className="mt-2 block text-center text-xs text-graphite underline">Page de suivi client</a>
                 </aside>
             </div>

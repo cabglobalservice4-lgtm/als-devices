@@ -84,7 +84,7 @@ export default function CatalogIndex({ category, products, filters, facets }) {
 
     return (
         <ShopLayout>
-            <Seo title={category?.meta_title?.replace(' | ALS Devices', '') || title} description={category?.meta_description || category?.description} noindex={!!filters.q} />
+            <Seo title={category?.meta_title?.replace(' | DigitALS Devices', '') || title} description={category?.meta_description || category?.description} noindex={!!filters.q} />
 
             <section className="border-b border-bone-200 bg-bone">
                 <div className="container-als py-10 md:py-14">

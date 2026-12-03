@@ -101,7 +101,7 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                         <Link href={route('pages.show', 'retours-et-garantie')} className="block rounded-lg px-3 py-3 text-ink/80 hover:bg-bone">Garantie et retours</Link>
                         <Link href={route('contact')} className="block rounded-lg px-3 py-3 text-ink/80 hover:bg-bone">Contact</Link>
                     </nav>
-                    <a href={waLink(shop.whatsapp, 'Bonjour ALS Devices, j\'ai une question.')} target="_blank" rel="noopener" className="btn-wa m-5">
+                    <a href={waLink(shop.whatsapp, 'Bonjour DigitALS Devices, j\'ai une question.')} target="_blank" rel="noopener" className="btn-wa m-5">
                         <WhatsAppGlyph /> Écrire sur WhatsApp
                     </a>
                 </div>
@@ -112,7 +112,7 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
             <Footer shop={shop} nav={nav} />
 
             {!hideWhatsApp && (
-                <a href={waLink(shop.whatsapp, 'Bonjour ALS Devices, j\'ai une question.')} target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"
+                <a href={waLink(shop.whatsapp, 'Bonjour DigitALS Devices, j\'ai une question.')} target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"
                     className="fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-ink shadow-tag transition hover:scale-105">
                     <WhatsAppGlyph className="h-7 w-7" />
                 </a>
@@ -166,7 +166,7 @@ function Footer({ shop, nav }) {
             </div>
             <div className="border-t border-white/10">
                 <div className="container-als flex flex-col justify-between gap-2 py-5 text-[13px] text-white/50 sm:flex-row">
-                    <span>© {new Date().getFullYear()} ALS Devices</span>
+                    <span>© {new Date().getFullYear()} DigitALS Devices</span>
                     <span>Paiement à la livraison, en espèces, Wave ou Orange Money</span>
                 </div>
             </div>
