@@ -38,12 +38,12 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                 </ul>
             </div>
 
-            <header className="sticky top-0 z-40 bg-als text-white">
+            <header className="sticky top-0 z-40 border-b border-bone-200 bg-white text-ink">
                 <div className="container-als flex h-16 items-center gap-4">
-                    <button onClick={() => setOpen(true)} className="-ml-2 grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10 xl:hidden" aria-label="Ouvrir le menu">
+                    <button onClick={() => setOpen(true)} className="-ml-2 grid h-10 w-10 place-items-center rounded-lg hover:bg-bone xl:hidden" aria-label="Ouvrir le menu">
                         <Icon name="menu" />
                     </button>
-                    <Link href={route('home')} aria-label="DigitALS Devices, accueil"><Logo dark /></Link>
+                    <Link href={route('home')} aria-label="DigitALS Devices, accueil"><Logo /></Link>
 
                     <nav className="ml-4 hidden h-full items-stretch gap-0.5 xl:flex" aria-label="Catégories">
                         <Link href={route('catalog.index', { condition: 'refurbished' })} className="my-auto mr-2 whitespace-nowrap rounded-full bg-deal px-4 py-2 text-[15px] font-bold text-ink transition hover:bg-deal-dark">Bons plans</Link>
@@ -51,7 +51,7 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                             const on = path.endsWith('/' + c.slug);
                             return (
                                 <Link key={c.slug} href={route('catalog.category', c.slug)} aria-current={on ? 'page' : undefined}
-                                    className={cx('flex items-center whitespace-nowrap border-b-[3px] px-2.5 pt-[3px] text-[15px] font-semibold transition', on ? 'border-deal text-white' : 'border-transparent text-white/80 hover:text-white')}>
+                                    className={cx('flex items-center whitespace-nowrap border-b-[3px] px-2.5 pt-[3px] text-[15px] font-semibold transition', on ? 'border-als text-als' : 'border-transparent text-ink/80 hover:text-als')}>
                                     {c.name}
                                 </Link>
                             );
@@ -62,13 +62,13 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                         <label className="relative block">
                             <span className="sr-only">Rechercher</span>
                             <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite" />
-                            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="iPhone, Galaxy, MacBook…" className="w-56 rounded-lg border-0 bg-white py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-deal 2xl:w-72" />
+                            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="iPhone, Galaxy, MacBook…" className="w-56 rounded-lg border-0 bg-bone py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-als 2xl:w-72" />
                         </label>
                     </form>
 
-                    <Link href={route('cart.index')} className="relative ml-auto grid h-10 w-10 place-items-center rounded-lg hover:bg-white/10 md:ml-0" aria-label={`Panier, ${cartCount} article(s)`}>
+                    <Link href={route('cart.index')} className="relative ml-auto grid h-10 w-10 place-items-center rounded-lg hover:bg-bone md:ml-0" aria-label={`Panier, ${cartCount} article(s)`}>
                         <Icon name="bag" />
-                        {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-deal px-1 text-[11px] font-bold text-ink">{cartCount}</span>}
+                        {cartCount > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-als px-1 text-[11px] font-bold text-white">{cartCount}</span>}
                     </Link>
                 </div>
 
@@ -76,7 +76,7 @@ export default function ShopLayout({ children, hideWhatsApp = false }) {
                     <label className="relative block">
                         <span className="sr-only">Rechercher</span>
                         <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-graphite" />
-                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un appareil…" className="w-full rounded-lg border-0 bg-white py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-deal" />
+                        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un appareil…" className="w-full rounded-lg border-0 bg-bone py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-graphite/70 focus:ring-2 focus:ring-als" />
                     </label>
                 </form>
             </header>
